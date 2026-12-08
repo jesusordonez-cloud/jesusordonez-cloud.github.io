@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitio del aviso · TerraPin</title><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:#0f1512;--card:#18211c;--t:#eef4ef;--mu:#9fb0a5;--acc:#35c27a;--line:#2a3830}
+@media (prefers-color-scheme:light){:root{--bg:#eef3ef;--card:#fff;--t:#16241b;--mu:#5a6b60;--acc:#1f8f55;--line:#d7e0d9}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+h1{font-size:20px;margin:0 0 4px;text-wrap:balance}p{margin:6px 0;color:var(--mu)}
+.co{font-variant-numeric:tabular-nums;color:var(--t);font-weight:600;font-size:17px}
+a.b{display:block;text-align:center;text-decoration:none;font-weight:600;padding:13px 14px;border-radius:12px;margin-top:10px;border:1px solid var(--line);color:var(--t)}
+a.b.p{background:var(--acc);border-color:var(--acc);color:#fff}small{display:block;margin-top:14px;color:var(--mu)}
+</style></head><body><main>
+<h1 id="n">Sitio del aviso</h1><p class="co" id="c"></p><p id="d">Abre el sitio en TerraPin para ver la ruta desde donde estás.</p>
+<a class="b p" id="app" href="#">Abrir en TerraPin</a><a class="b" id="gm" href="#" rel="noopener">Cómo llegar con Google Maps</a>
+<small id="s">Si «Abrir en TerraPin» no responde, toca los tres puntos de arriba y elige «Abrir en el navegador» o «Abrir en Chrome».</small>
+</main><script>
+(function(){
+  var q=new URLSearchParams(location.search),lat=parseFloat(q.get('lat')),lng=parseFloat(q.get('lng')),n=(q.get('n')||'').slice(0,80),t=(q.get('t')||'').replace(/[^\w-]/g,'').slice(0,40);
+  if(!isFinite(lat)||!isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180){document.getElementById('d').textContent='El enlace no trae coordenadas válidas.';['app','gm'].forEach(function(i){document.getElementById(i).style.display='none'});return;}
+  if(n)document.getElementById('n').textContent=n;
+  document.getElementById('c').textContent=lat.toFixed(5)+', '+lng.toFixed(5);
+  var par='lat='+lat.toFixed(6)+'&lng='+lng.toFixed(6)+'&n='+encodeURIComponent(n)+'&t='+encodeURIComponent(t);
+  var intento='intent://sitio?'+par+'#Intent;scheme=terrapin;package=com.jesusordonez.terrapin;end';
+  var android=/Android/i.test(navigator.userAgent);
+  document.getElementById('app').href=android?intento:'terrapin://sitio?'+par;
+  document.getElementById('gm').href='https://www.google.com/maps/dir/?api=1&destination='+lat.toFixed(6)+','+lng.toFixed(6);
+  if(!android){document.getElementById('app').style.display='none';document.getElementById('gm').className='b p';document.getElementById('s').textContent='TerraPin se abre desde un teléfono Android que tenga la app instalada.';}
+  else setTimeout(function(){try{location.href=intento;}catch(e){}},350);
+})();
+</script></body></html>
